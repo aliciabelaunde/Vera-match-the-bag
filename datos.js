@@ -7,6 +7,8 @@
 window.VERA_DATOS = {
   /* true cuando existan las fotos feliz y triste (look-N-happy.webp y look-N-sad.webp). */
   expresiones: true,
+  /* Puntos mínimos para ganar el llavero (máximo posible: 900). */
+  puntosParaLlavero: 600,
   bags: [
     { id: 'bag-1', name: 'Tote Botánica',     detail: 'Lino natural · flores',     kind: 'tote',      rasgos: { tamano: 'grande',  tono: 'claro',  textura: 'floral',     uso: 'diario' } },
     { id: 'bag-2', name: 'Tote Oliva',        detail: 'Oliva · trama geométrica',  kind: 'tote',      rasgos: { tamano: 'grande',  tono: 'oscuro', textura: 'geometrica', uso: 'diario' } },
@@ -32,10 +34,10 @@ window.VERA_DATOS = {
       pide: { tamano: 'grande', tono: 'oscuro', textura: 'geometrica', uso: 'diario' },
       hint: 'Champagne y café: completa esta paleta de tierra con un tote verde y trama geométrica.',
       reason: 'El Tote Oliva une el café y el champagne con una textura natural y un verde profundo.' },
-    { id: 5, mano: { x: 72.0, y: 59.1, alto: 90.7 }, model: 2, name: 'Una nueva rutina',      category: 'SASTRERÍA RELAJADA',     outfit: 'Traje verde oliva', correct: 'bag-5',
-      pide: { tamano: 'mediana', tono: 'calido', textura: 'tejida', uso: 'diario' },
-      hint: 'La sastrería oliva se siente más relajada con una bandolera compacta de ribetes color miel.',
-      reason: 'La Bandolera Miel ilumina el verde oliva y conserva el aire cotidiano del traje con zapatillas.' },
+    { id: 5, mano: { x: 72.0, y: 59.1, alto: 90.7 }, model: 2, name: 'Una nueva rutina',      category: 'SASTRERÍA RELAJADA',     outfit: 'Traje verde oliva', correct: 'bag-2',
+      pide: { tamano: 'grande', tono: 'oscuro', textura: 'geometrica', uso: 'diario' },
+      hint: 'Un traje oliva para la rutina diaria pide un tote amplio en el mismo verde profundo, con trama geométrica.',
+      reason: 'El Tote Oliva repite el verde del traje y su trama geométrica le suma textura a la sastrería.' },
     { id: 6, mano: { x: 70.7, y: 58.6, alto: 91.1 }, model: 2, name: 'Una cita especial',     category: 'ACENTO BURDEOS',         outfit: 'Vestido burdeos', correct: 'bag-4',
       pide: { tamano: 'pequena', tono: 'neutro', textura: 'lisa', uso: 'noche' },
       hint: 'Deja brillar el satén burdeos: elige una silueta rectangular pequeña con solapa lisa.',

@@ -7,6 +7,7 @@
 
   const CLAVE_PARTIDA = 'vera-partida';
   const CLAVE_PARTICIPANTES = 'vera-participantes';
+  const PUNTOS_LLAVERO = Number(window.VERA_DATOS.puntosParaLlavero) || 0;
   const SEGUNDOS_FINAL = 60;          // en el stand, la pantalla final vuelve sola al inicio
   const SEGUNDOS_INACTIVA = 180;      // una partida abandonada se reinicia para la siguiente persona
   const reducirMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
@@ -218,16 +219,28 @@
     $('final-score').textContent = partida.puntaje;
     $('perfect').textContent = `${partida.alPrimero} / ${partida.looks.length}`;
     $('attempts').textContent = partida.totalIntentos;
-    $('result-level').textContent = nivel(partida.puntaje);
+    const gano = partida.puntaje >= PUNTOS_LLAVERO;
+    $('results').classList.toggle('sin-premio', !gano);
+    if (!gano) {
+      $('results-kicker').textContent = 'Completaste los 9 looks';
+      $('results-title').textContent = '¡Casi! Inténtalo de nuevo';
+      $('result-level').textContent = `Hiciste ${partida.puntaje} puntos. El llavero se gana desde ${PUNTOS_LLAVERO}: te faltaron ${PUNTOS_LLAVERO - partida.puntaje}.`;
+      $('play-again').innerHTML = 'Intentar de nuevo <span aria-hidden="true">→</span>';
+    } else {
+      $('results-kicker').textContent = 'Completaste los 9 looks';
+      $('results-title').textContent = 'Te ganaste un llavero VERA';
+      $('result-level').textContent = nivel(partida.puntaje);
+      $('play-again').innerHTML = 'Nueva participante <span aria-hidden="true">→</span>';
+    }
     const datos = Almacen.leer(CLAVE_PARTICIPANTES, { total: 0 });
-    if (!partida.codigo) {
+    if (gano && !partida.codigo) {
       datos.total++; Almacen.guardar(CLAVE_PARTICIPANTES, datos);
       const letras = 'ABCDEFGHJKLMNPRSTUVWXYZ';
       partida.codigo = `VERA-${String(datos.total).padStart(3, '0')}${letras[Math.floor(Math.random() * letras.length)]}`;
       partida.participante = datos.total; guardar();
     }
-    $('prize-code').textContent = partida.codigo;
-    $('participant').textContent = `Participante N° ${partida.participante}`;
+    $('prize-code').textContent = partida.codigo || '';
+    $('participant').textContent = partida.participante ? `Participante N° ${partida.participante}` : '';
     $('final-looks').replaceChildren(...partida.looks.map(look => {
       const cartera = partida.cartera(look.sugerida);
       const el = document.createElement('div'); el.className = 'final-look';

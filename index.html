@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7a5a46">
+<meta name="description" content="Completa el outfit con VERA: elige la cartera que mejor combina con cada look.">
+<title>Completa el outfit con VERA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%237a5a46'/%3E%3Ctext x='32' y='46' fill='%23f3e9dc' text-anchor='middle' font-family='Georgia' font-size='40'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="bar">
+  <a href="#" class="logo" id="brand-home" aria-label="VERA, volver a empezar">VERA</a>
+  <div class="progress" aria-hidden="true"><div class="steps" id="steps"></div></div>
+  <div class="bar-right">
+    <p class="score"><strong id="score">0</strong> <span>/ 900 pts</span></p>
+    <button class="bar-btn" id="help" type="button">Cómo jugar</button>
+    <button class="bar-btn" id="restart" type="button" aria-label="Volver a empezar">Reiniciar</button>
+  </div>
+</header>
+
+<main id="game">
+  <div class="play">
+    <section class="stage" id="drop-zone" aria-label="Modelo y outfit actual">
+      <p class="stage-top"><span id="look-number">Look 1 de 9</span><span id="category"></span></p>
+      <div class="figure-wrap">
+        <div class="model" id="model" role="img">
+          <img data-exp="neutral" alt="" class="on"><img data-exp="happy" alt=""><img data-exp="sad" alt="">
+        </div>
+        <img class="worn-bag" id="worn-bag" alt="" hidden>
+        <img class="worn-bag preview" id="preview-bag" alt="" hidden>
+      </div>
+      <div class="reaction-badge" id="reaction-badge" hidden></div>
+      <p class="drag-hint" id="drag-hint">Arrastra una cartera hasta la modelo</p>
+      <span id="model-label" hidden></span>
+      <div class="drop-overlay" aria-hidden="true"><div>Suéltala aquí</div></div>
+    </section>
+
+    <section class="panel" aria-labelledby="outfit-name">
+      <p class="kicker">Completa el outfit con VERA</p>
+      <h1 id="outfit-name">Natural, sin esfuerzo</h1>
+      <p class="brief" id="style-brief"></p>
+      <div class="bags" id="bags"></div>
+      <div class="feedback" id="feedback" aria-live="polite">
+        <span class="feedback-icon" id="feedback-icon" aria-hidden="true"></span>
+        <div class="reaction-portrait" id="reaction-portrait" hidden aria-hidden="true"></div>
+        <div class="feedback-body">
+          <strong id="feedback-title">¿Cuál combina mejor?</strong>
+          <p id="feedback-description">Toca una cartera o arrástrala hasta la modelo.</p>
+          <ul class="chips" id="chips" hidden></ul>
+        </div>
+      </div>
+      <button class="next" id="next" type="button" disabled>Siguiente look <span aria-hidden="true">→</span></button>
+    </section>
+  </div>
+
+  <section class="collection" aria-labelledby="collection-title">
+    <div class="collection-head"><h2 id="collection-title">Tus looks</h2><span id="completed-count">0 de 9 completados</span></div>
+    <div class="outfit-strip" id="outfit-strip"></div>
+  </section>
+</main>
+
+<section class="results" id="results" hidden aria-labelledby="results-title">
+  <div class="results-card">
+    <svg class="keychain" viewBox="0 0 120 200" aria-hidden="true">
+      <defs>
+        <linearGradient id="oro" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ecd9a8"/><stop offset=".5" stop-color="#b8975f"/><stop offset="1" stop-color="#7a6439"/></linearGradient>
+        <linearGradient id="cuero" x1="0" x2="1"><stop offset="0" stop-color="#e9dcc8"/><stop offset=".55" stop-color="#f6eee2"/><stop offset="1" stop-color="#ddcdb5"/></linearGradient>
+      </defs>
+      <g class="swing">
+        <circle cx="60" cy="24" r="17" fill="none" stroke="url(#oro)" stroke-width="5"/>
+        <path d="M60 41v10" stroke="url(#oro)" stroke-width="4"/>
+        <rect x="53" y="50" width="14" height="10" rx="3" fill="url(#oro)"/>
+        <path d="M30 98a30 30 0 0 1 60 0v74a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6z" fill="url(#cuero)"/>
+        <path d="M36 98a24 24 0 0 1 48 0v68a4 4 0 0 1-4 4H40a4 4 0 0 1-4-4z" fill="none" stroke="#a48b5b" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="60" cy="72" r="5" fill="#7a5a46"/><circle cx="60" cy="72" r="2.4" fill="#e9dcc8"/>
+        <text x="60" y="138" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="#7a5a46">V</text>
+        <text x="60" y="158" text-anchor="middle" font-family="Arial" font-size="7" letter-spacing="2" fill="#7a5a43">VERA</text>
+      </g>
+    </svg>
+    <div class="results-text">
+      <p class="kicker">Completaste los 9 looks</p>
+      <h1 id="results-title">Te ganaste un llavero VERA</h1>
+      <p id="result-level"></p>
+      <div class="code"><span>Muestra este código en el stand</span><strong id="prize-code">VERA-0000</strong><small id="participant">Participante N° 1</small></div>
+    </div>
+  </div>
+  <div class="result-stats">
+    <div><strong id="final-score">0</strong><span>puntos de 900</span></div>
+    <div><strong id="perfect">0 / 9</strong><span>al primer intento</span></div>
+    <div><strong id="attempts">0</strong><span>intentos</span></div>
+  </div>
+  <div class="final-looks" id="final-looks"></div>
+  <button class="next" id="play-again" type="button">Nueva participante <span aria-hidden="true">→</span></button>
+  <p class="result-note" id="auto-reset"></p>
+</section>
+
+<footer class="footer">
+  <span>VERA</span>
+  <p>Los aciertos siguen las combinaciones sugeridas por VERA para cada look.</p>
+</footer>
+
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <button class="dialog-close" id="close-help" type="button" aria-label="Cerrar">×</button>
+  <h2 id="help-title">Completa el outfit con VERA</h2>
+  <ol>
+    <li>Mira el look y lee la pista.</li>
+    <li>Toca una cartera o arrástrala hasta la modelo.</li>
+    <li>Si aciertas, sonríe y sumas puntos: 100 al primer intento, 60 al segundo y 30 después.</li>
+    <li>Si no, se pone triste y te decimos por qué. Prueba otra.</li>
+    <li>Completa los 9 looks y retira tu llavero VERA.</li>
+  </ol>
+  <button class="next" id="start" type="button">Empezar <span aria-hidden="true">→</span></button>
+</dialog>
+
+<dialog id="reset-dialog" aria-labelledby="reset-title">
+  <h2 id="reset-title">¿Empezar de nuevo?</h2>
+  <p>Se borra el puntaje de esta partida.</p>
+  <div class="dialog-actions">
+    <button class="ghost" id="cancel-reset" type="button">Seguir jugando</button>
+    <button class="next" id="confirm-reset" type="button">Reiniciar</button>
+  </div>
+</dialog>
+
+<div id="confetti" aria-hidden="true"></div>
+<script src="datos.js"></script>
+<script src="modelo.js"></script>
+<script src="interfaz.js"></script>
+</body>
+</html>

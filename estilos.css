@@ -6,7 +6,7 @@
 @font-face{font-family:'Work Sans';font-weight:500;font-display:swap;src:url(work-sans-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Work Sans';font-weight:600;font-display:swap;src:url(work-sans-latin-600-normal.woff2) format('woff2')}
 :root{
-  --choco:#7a5a46;--choco-2:#6a4c3a;--cream:#f3e9dc;--paper:#fbf7f1;--sand:#efe5d8;--floor:#e4d6c4;
+  --choco:#331d10;--choco-2:#4a2e1f;--cream:#f3e9dc;--paper:#fbf7f1;--sand:#efe5d8;--floor:#e4d6c4;
   --ink:#2b1c13;--muted:#7a6656;--gold:#b8975f;--ok:#6f8a4e;--bad:#a5513a;
   --serif:'Libre Caslon Text',Georgia,'Times New Roman',serif;--sans:'Work Sans',Arial,Helvetica,sans-serif;
   color-scheme:light}

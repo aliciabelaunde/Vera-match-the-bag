@@ -201,7 +201,7 @@
       c.style.setProperty('--x', `${(Math.random() - .5) * 310}px`);
       c.style.setProperty('--y', `${Math.random() * 170 + 30}px`);
       c.style.setProperty('--r', `${Math.random() * 500}deg`);
-      c.style.background = ['#b8975f', '#7a5a46', '#e9dcc8'][i % 3];
+      c.style.background = ['#b8975f', '#331d10', '#e9dcc8'][i % 3];
       $('confetti').append(c); setTimeout(() => c.remove(), 1300);
     }
   }

@@ -208,9 +208,10 @@
 
   /* ---------- Resultado y premio ---------- */
   function nivel(puntaje) {
-    if (puntaje >= 900) return 'Perfecto: acertaste todos los looks al primer intento.';
-    if (puntaje >= 800) return 'Tienes ojo de estilista: casi todo al primer intento.';
-    if (puntaje >= 600) return 'Gran intuición. La cartera correcta te encuentra rápido.';
+    const max = partida.maximo;
+    if (puntaje >= max) return 'Perfecto: acertaste todos los looks al primer intento.';
+    if (puntaje >= max * 0.85) return 'Tienes ojo de estilista: casi todo al primer intento.';
+    if (puntaje >= max * 0.65) return 'Gran intuición. La cartera correcta te encuentra rápido.';
     return 'Cada look te enseñó algo nuevo sobre cómo combinar.';
   }
 
@@ -222,12 +223,12 @@
     const gano = partida.puntaje >= PUNTOS_LLAVERO;
     $('results').classList.toggle('sin-premio', !gano);
     if (!gano) {
-      $('results-kicker').textContent = 'Completaste los 9 looks';
+      $('results-kicker').textContent = `Completaste los ${partida.looks.length} looks`;
       $('results-title').textContent = '¡Casi! Inténtalo de nuevo';
       $('result-level').textContent = `Hiciste ${partida.puntaje} puntos. El llavero se gana desde ${PUNTOS_LLAVERO}: te faltaron ${PUNTOS_LLAVERO - partida.puntaje}.`;
       $('play-again').innerHTML = 'Intentar de nuevo <span aria-hidden="true">→</span>';
     } else {
-      $('results-kicker').textContent = 'Completaste los 9 looks';
+      $('results-kicker').textContent = `Completaste los ${partida.looks.length} looks`;
       $('results-title').textContent = 'Te ganaste un llavero VERA';
       $('result-level').textContent = nivel(partida.puntaje);
       $('play-again').innerHTML = 'Nueva participante <span aria-hidden="true">→</span>';
@@ -365,6 +366,12 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') arrastre.cancelar(); });
 
   /* ---------- Inicio ---------- */
+  /* Textos y grillas que dependen de cuántos looks hay en datos.js. */
+  const totalLooks = partida.looks.length;
+  for (const el of document.querySelectorAll('[data-total-looks]')) el.textContent = totalLooks;
+  for (const el of document.querySelectorAll('[data-puntos-max]')) el.textContent = partida.maximo;
+  for (const el of document.querySelectorAll('[data-puntos-llavero]')) el.textContent = PUNTOS_LLAVERO;
+  document.documentElement.style.setProperty('--looks', totalLooks);
   crearCarteras();
   const habiaPartida = cargar();
   if (partida.terminada) mostrarResultado();

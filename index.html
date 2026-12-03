@@ -11,10 +11,10 @@
 </head>
 <body>
 <header class="bar">
-  <a href="#" class="logo" id="brand-home" aria-label="VERA, volver a empezar">VERA</a>
+  <a href="#" class="logo" id="brand-home" aria-label="VERA, volver a empezar"><img src="logo-monograma.png" alt="" class="logo-mono"><img src="logo-texto.png" alt="VERA" class="logo-texto"></a>
   <div class="progress" aria-hidden="true"><div class="steps" id="steps"></div></div>
   <div class="bar-right">
-    <p class="score"><strong id="score">0</strong> <span>/ 900 pts</span></p>
+    <p class="score"><strong id="score">0</strong> <span>/ <span data-puntos-max>600</span> pts</span></p>
     <button class="bar-btn" id="help" type="button">Cómo jugar</button>
     <button class="bar-btn" id="restart" type="button" aria-label="Volver a empezar">Reiniciar</button>
   </div>
@@ -75,20 +75,20 @@
         <path d="M30 98a30 30 0 0 1 60 0v74a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6z" fill="url(#cuero)"/>
         <path d="M36 98a24 24 0 0 1 48 0v68a4 4 0 0 1-4 4H40a4 4 0 0 1-4-4z" fill="none" stroke="#a48b5b" stroke-width="1.2" stroke-dasharray="3 3"/>
         <circle cx="60" cy="72" r="5" fill="#7a5a46"/><circle cx="60" cy="72" r="2.4" fill="#e9dcc8"/>
-        <text x="60" y="138" text-anchor="middle" font-family="Georgia,serif" font-size="40" fill="#7a5a46">V</text>
-        <text x="60" y="158" text-anchor="middle" font-family="Arial" font-size="7" letter-spacing="2" fill="#7a5a43">VERA</text>
+        <image href="logo-monograma-cafe.png" x="40" y="106" width="40" height="35"/>
+        <text x="60" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="8" letter-spacing="2.5" fill="#7a5a46">VERA</text>
       </g>
     </svg>
     <div class="results-text">
-      <p class="kicker" id="results-kicker">Completaste los 9 looks</p>
+      <p class="kicker" id="results-kicker">Completaste los looks</p>
       <h1 id="results-title">Te ganaste un llavero VERA</h1>
       <p id="result-level"></p>
       <div class="code"><span>Muestra este código en el stand</span><strong id="prize-code">VERA-0000</strong><small id="participant">Participante N° 1</small></div>
     </div>
   </div>
   <div class="result-stats">
-    <div><strong id="final-score">0</strong><span>puntos de 900</span></div>
-    <div><strong id="perfect">0 / 9</strong><span>al primer intento</span></div>
+    <div><strong id="final-score">0</strong><span>puntos de <span data-puntos-max>600</span></span></div>
+    <div><strong id="perfect">0</strong><span>al primer intento</span></div>
     <div><strong id="attempts">0</strong><span>intentos</span></div>
   </div>
   <div class="final-looks" id="final-looks"></div>
@@ -97,19 +97,20 @@
 </section>
 
 <footer class="footer">
-  <span>VERA</span>
+  <img src="logo-texto.png" alt="VERA" class="footer-logo">
   <p>Los aciertos siguen las combinaciones sugeridas por VERA para cada look.</p>
 </footer>
 
 <dialog id="help-dialog" aria-labelledby="help-title">
   <button class="dialog-close" id="close-help" type="button" aria-label="Cerrar">×</button>
+  <div class="dialog-logo"><img src="logo-vera.png" alt="VERA"></div>
   <h2 id="help-title">Completa el outfit con VERA</h2>
   <ol>
     <li>Mira el look y lee la pista.</li>
     <li>Toca una cartera o arrástrala hasta la modelo.</li>
     <li>Si aciertas, sonríe y sumas puntos: 100 al primer intento, 60 al segundo y 30 después.</li>
     <li>Si no, se pone triste y te decimos por qué. Prueba otra.</li>
-    <li>Completa los 9 looks con 600 puntos o más y retira tu llavero VERA.</li>
+    <li>Completa los <span data-total-looks>6</span> looks con <span data-puntos-llavero>400</span> puntos o más y retira tu llavero VERA.</li>
   </ol>
   <button class="next" id="start" type="button">Empezar <span aria-hidden="true">→</span></button>
 </dialog>

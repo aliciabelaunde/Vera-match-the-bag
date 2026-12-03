@@ -9,3 +9,4 @@ Todos los archivos van en la misma carpeta (sin subcarpetas).
 - `modelo.js`: las clases Cartera, Look, Evaluador, Partida y Almacen.
 - `interfaz.js`: lo que se ve en pantalla, el arrastre y el modo stand.
 - `look-N-*.webp`: fotos de las modelos. `bag-N*.webp`: fotos de las carteras.
+- `logo-*.png`: el logo de VERA.
